@@ -1,0 +1,13 @@
+export const STAGES = ["New", "Contacted", "Qualified", "Call booked", "Proposal sent", "Won", "Lost"] as const;
+export const OPEN_STAGES = STAGES.slice(0, 5);
+export type Stage = (typeof STAGES)[number];
+export const SOURCES = ["Website", "Meta form", "WhatsApp", "Referral", "Instagram", "Other"] as const;
+export const NEEDS = ["A new website", "A redesign of my website", "A CRM", "Website and CRM", "Not sure yet"] as const;
+export const PROJECT_TYPES = ["Website", "CRM", "Website and CRM", "Care plan", "Other"] as const;
+export const PROJECT_STAGES = ["Waiting for advance", "Building", "Client review", "Live", "Closed"] as const;
+export const METHODS = ["UPI", "Bank transfer", "Cash", "Card", "Other"] as const;
+export const OWNERS = ["Mrunal", "Haarshil"] as const;
+export const OUT_CATEGORIES = ["Ads", "Domain and hosting", "Software and tools", "Design and content", "Registration and legal", "Freelancers", "Phone and travel", "Paid to partners", "Other"] as const;
+export const IN_CATEGORIES = ["Partner money", "Other income"] as const;
+export const FOLDERS = ["Logos", "Posters", "Templates", "Documents", "Client files", "Receipts"] as const;
+export const MAX_FILE = 50 * 1024 * 1024;
