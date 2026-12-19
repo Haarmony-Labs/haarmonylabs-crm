@@ -3,7 +3,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser, supabase } from "@/lib/auth";
 import { memberName } from "@/lib/members";
-import { q, tx } from "@/lib/db";
+import { isDemo, q, tx } from "@/lib/db";
+import { passwordProblem } from "@/lib/password";
 import { normalPhone, todayIST } from "@/lib/format";
 import { decode, readMetaLeads } from "@/lib/metacsv";
 import { importMeta, moveStage, paymentPlan, STALE } from "@/lib/leads";
@@ -42,6 +43,28 @@ export async function logout() {
   await requireUser();
   await (await supabase()).auth.signOut();
   redirect("/login");
+}
+
+export async function changePassword(_: State, f: FormData): Promise<State> {
+  await requireUser();
+  if (isDemo()) return bad("Demo mode has no passwords.");
+  const current = String(f.get("current") ?? ""), next = String(f.get("next") ?? "");
+  const problem = passwordProblem(next, String(f.get("again") ?? ""));
+  if (problem) return bad(problem);
+  if (next === current) return bad("The new password is the same as the current one.");
+  const { auth } = await supabase();
+  const email = (await auth.getUser()).data.user?.email;
+  if (!email) redirect("/login");
+  // Someone who finds the CRM left open must not be able to take the account over.
+  const check = await auth.signInWithPassword({ email, password: current });
+  if (check.error) return bad(check.error.status === 429 ? "Too many tries. Wait a minute, then try again." : "The current password is not right.");
+  const { error } = await auth.updateUser({ password: next });
+  if (error) {
+    console.error("password not changed", error.code);
+    return bad(error.code === "weak_password" ? "That password is too easy to guess. Try another one." : "The password was not changed. Try again.");
+  }
+  const { error: others } = await auth.signOut({ scope: "others" });
+  return { ok: others ? "Password changed, but your other devices may still be logged in" : "Password changed" };
 }
 
 export async function setStage(id: string, stage: string): Promise<State> {

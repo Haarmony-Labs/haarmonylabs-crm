@@ -48,6 +48,9 @@ Supabase's free plan pauses a project after a week with no activity (restart it 
 - Checks: `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run build`.
 
 ## Change log
+- 2026-12-19: **Change password** page (in the side menu, or the key icon on phones). Asks for the current password, refuses numbers-only passwords, logs out other devices.
+- 2026-12-19: `npm run login -- email --choose` lets a partner type their own password. Phone numbers are refused, because ours are printed on the website.
+- 2026-12-19: **Live at https://haarmonylabs-crm.vercel.app** (user deployed it). Both logins and all main pages tested there. haarmonylabs.com form tested end to end with one fake lead, then removed. Website secrets CRM_ENDPOINT and CRM_TOKEN are set; change CRM_ENDPOINT when crm.haarmonylabs.com works.
 - 2026-12-19: **New design** on every screen and the login page (user said v1 looked plain). New **Money** and **Files** sections, migrations 0002 and 0003 applied to the real database. Loaded our ledger (balance ₹240), 4 logos, 4 posters and 9 templates. Tested: adding and removing an expense, budgets, upload, download, rename, delete, phone layout, and that strangers cannot open files.
 - 2026-12-19: Both partner logins created with the new `npm run login` script; publishable key and `MEMBERS` filled. Tested in a browser against the real database: wrong password refused, both logins, all 7 main pages, log out. Names in `MEMBERS` must match `OWNERS` in `src/lib/const.ts`. User chose Vercel for hosting. Still to do: change the database password, turn off sign-ups, host.
 - 2026-12-19: Connected to the business Supabase project `valygtesefbbbsqkgxzv` (region eu-west-1, Ireland). Tables created, website intake tested with one fake lead, then removed. Settings are in `.env.local`. Go live steps 1 and 2 are done. Still empty there: the publishable key and the two member emails.

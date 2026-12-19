@@ -7,6 +7,7 @@ import { decode, readMetaLeads } from "../src/lib/metacsv.ts";
 import { readWebsiteLead, saveWebsiteLead, tokenOk } from "../src/lib/intake.ts";
 import { importMeta, moveStage, paymentPlan, STALE } from "../src/lib/leads.ts";
 import { monthEntries, monthTotals, totals } from "../src/lib/money.ts";
+import { passwordProblem } from "../src/lib/password.ts";
 import { memberName } from "../src/lib/members.ts";
 import type { Run } from "../src/lib/db.ts";
 
@@ -33,6 +34,11 @@ test("only the two members get in", () => {
   assert.equal(memberName("three@x.com", m), null);
   assert.equal(memberName("one@x.com", undefined), null);
   assert.equal(memberName(undefined, m), null);
+});
+
+test("new passwords", () => {
+  assert.equal(passwordProblem("mango train 58", "mango train 58"), null);
+  for (const [a, b] of [["mango train 58", "mango train 59"], ["short", "short"], ["+91 91234 56789", "+91 91234 56789"], ["9123456789", "9123456789"], ["x".repeat(73), "x".repeat(73)]]) assert.ok(passwordProblem(a, b), a);
 });
 
 test("payment plans add up", () => {
