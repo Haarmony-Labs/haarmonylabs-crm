@@ -48,6 +48,7 @@ Supabase's free plan pauses a project after a week with no activity (restart it 
 - Checks: `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run build`.
 
 ## Change log
+- 2026-12-19: **Guide** page (`/guide`): Meta setup, daily lead import, follow-up, stages, ad costs, problems. Import page now points to Instant forms, because the Leads Center file can leave out answers. Automatic Meta leads (webhook) are not built.
 - 2026-12-19: **Change password** page (in the side menu, or the key icon on phones). Asks for the current password, refuses numbers-only passwords, logs out other devices.
 - 2026-12-19: `npm run login -- email --choose` lets a partner type their own password. Phone numbers are refused, because ours are printed on the website.
 - 2026-12-19: **Live at https://haarmonylabs-crm.vercel.app** (user deployed it). Both logins and all main pages tested there. haarmonylabs.com form tested end to end with one fake lead, then removed. Website secrets CRM_ENDPOINT and CRM_TOKEN are set; change CRM_ENDPOINT when crm.haarmonylabs.com works.
